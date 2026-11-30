@@ -107,7 +107,8 @@ def panel(db, directory, query, options, settings, enter="open", quote=False, wi
     slow = store.slow_mounts()
     look = Look(preview=settings["panel.preview"], help=settings["panel.help"],
                 unicode=unicode_signs(settings), home=os.path.expanduser("~"),
-                keys=tuple((action, settings[f"keys.{action}"]) for action in KEYS), slow=tuple(slow))
+                keys=tuple((action, settings[f"keys.{action}"]) for action in KEYS), slow=tuple(slow),
+                pills=theme.colours > 0 and theme.style("badge.all").bg is not None)
     model = prepare(db, directory, query, options, settings)
     terminal = Terminal(paste=not widget)
     app = App(terminal, settings.height(terminal.size()[1]), suspendable=not widget)
@@ -170,13 +171,14 @@ def panel(db, directory, query, options, settings, enter="open", quote=False, wi
     def start(action, hit, application=None):
         model.message = {"open": "Opening", "launch": "Opening", "reveal": "Showing"}.get(action, "")
         model.message += look.sign("dots") if model.message else ""
+        model.message_role = "muted"
         threading.Thread(target=work, args=(action, hit, application), daemon=True).start()
 
     def finished(done):
         """Returns True when the panel must close."""
-        model.message = ""
+        model.message, model.message_role = "", "warning"
         if done.error:
-            model.message = done.error
+            model.message, model.message_role = done.error, "error"
             return False
         if done.action == "apps":
             found = json.loads(done.text)
@@ -186,12 +188,14 @@ def panel(db, directory, query, options, settings, enter="open", quote=False, wi
         if done.action == "copy":
             used = desktop.copy(done.text, terminal.write)
             model.message = "Address copied" if used else "No clipboard could be reached"
+            model.message_role = "ok" if used else "error"
             return False
         if done.action == "act":
             told = json.loads(done.text)
             if told["result"] == "copy":
                 used = desktop.copy(told["text"], terminal.write)
                 model.message = f"Copied: {told['text']}" if used else "No clipboard could be reached"
+                model.message_role = "ok" if used else "error"
             elif told["result"] == "open":
                 desktop.open_uri(told["uri"])
             elif told["result"] == "show":
@@ -199,7 +203,7 @@ def panel(db, directory, query, options, settings, enter="open", quote=False, wi
                 model.reading = {"part": 1, "page": None, "section": told.get("title"), "text": told["text"],
                                  "parts": 1}
             else:
-                model.message = told["text"]
+                model.message, model.message_role = told["text"], "ok"
             return False
         if settings["history.record"] and not model.query.startswith(" "):     # a leading blank: off the record
             history.record(directory, done.action, model.query, done.hit, done.hit.get("page"))
@@ -209,7 +213,7 @@ def panel(db, directory, query, options, settings, enter="open", quote=False, wi
         if done.action in ("open", "launch"):
             result.update(code=0, trace=done.hit["name"])
             if settings["panel.after_open"] == "stay":
-                model.message = "Opened"
+                model.message, model.message_role = "Opened", "ok"
                 return False
             return True
         return False
@@ -226,10 +230,10 @@ def panel(db, directory, query, options, settings, enter="open", quote=False, wi
                 found = sources.passages(db, directory, hit, words, exact) or \
                     sources.passages(db, directory, hit, "")
             except (OSError, ValueError) as fault:
-                model.message = str(fault)
+                model.message, model.message_role = str(fault), "error"
                 return
         if not found:
-            model.message = "No text of this document has been read yet"
+            model.message, model.message_role = "No text of this document has been read yet", "warning"
             return
         model.document, model.passages, model.mode, model.back = hit, found, "passages", "passages"
         model.passage = next((i for i, item in enumerate(found) if item["page"] == hit.get("page")), 0)
@@ -240,7 +244,7 @@ def panel(db, directory, query, options, settings, enter="open", quote=False, wi
             try:
                 page = sources.page(directory, hit, part)
             except (OSError, ValueError) as fault:
-                model.message = str(fault)
+                model.message, model.message_role = str(fault), "error"
         return page
 
     def handle(event):

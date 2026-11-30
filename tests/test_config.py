@@ -115,6 +115,12 @@ class Layers(unittest.TestCase):
                             for line in lines))
         self.assertTrue(any(line.startswith('open.pdf = ["zathura", "-P", "{page}", "{path}"]')
                             for line in lines))
+        # A large inline theme table must not pad every scalar row to hundreds of spaces
+        themed = self.load('[theme.long]\n"format.pdf" = "#ff757f"\nmatch = "bold #ffc777"\n'
+                           'muted = "#828bb8"\nhint = "#636da6"\nfolder = "#828bb8"\nselected = "on #2f334d"\n')
+        report_lines = config.report(themed)
+        scalar = next(line for line in report_lines if line.startswith("panel.height = 40"))
+        self.assertLess(len(scalar), 100)
 
 
 class Commands(Shelf):
@@ -227,8 +233,34 @@ class Commands(Shelf):
         self.assertEqual(self.run_cli("init", "bash", "--key", "ctrl-q")[0], 1)
         code, out, _ = self.run_cli("completion", "bash")
         self.assertIn("complete -o filenames -F _shelffind shelffind", out)
-        for command in ("search", "pick", "doctor", "config"):
+        for command in ("search", "pick", "doctor", "config", "report", "sync", "machine", "upgrade"):
             self.assertIn(command, out)
+        self.assertIn("--order", out)
+        self.assertIn("sources) COMPREPLY=( $(compgen -W \"add remove list check\"", out)
+
+    def test_doctor_checks_declared_sources_and_converters_and_config_check_catches_theme_faults(self):
+        self.addCleanup(sources.declare, {})
+        (self.data / "config.toml").write_text(
+            '[panel]\ntheme = "no-such-theme"\n'
+            '[theme.custom]\nmach = "#ffc777"\nbase = "missing-base"\n'
+            '[sources.catalogue]\ncommand = ["/nonexistent/catalogue-provider"]\n'
+            '[convert.doc]\ncommand = ["/nonexistent/antiword", "{path}"]\n'
+        )
+        code, _, err = self.run_cli("config", "check")
+        self.assertEqual(code, 1)
+        self.assertIn("unknown role mach", err)
+        self.assertIn("Unknown base theme: missing-base", err)
+        self.assertIn("Unknown theme: no-such-theme", err)
+
+        sources.declare({})
+        code, out, _ = self.run_cli("doctor", "--json")
+        self.assertEqual(code, 1)
+        rows = {row["label"]: row for row in json.loads(out)}
+        self.assertEqual(rows["source catalogue"]["status"], "fail")
+        self.assertEqual(rows["convert doc"]["status"], "warn")
+        self.assertEqual(rows["theme"]["status"], "warn")
+        # doctor must not leak declared sources into module globals
+        self.assertEqual(sources.declared, {})
 
 
 if __name__ == "__main__":

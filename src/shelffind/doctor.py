@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from . import __version__, config, desktop, sharing, sources, store
-from .tui import style
+from .tui import report, style
 
 READERS = [
     ("pdftotext", "PDF and PostScript text", "install Poppler (package poppler-utils)"),
@@ -134,8 +134,22 @@ def checks(directory, explicit):
     clip = next((tool for tool in ("wl-copy", "xclip") if shutil.which(tool)), None)
     yield ("ok" if clip else "note"), "clipboard", (clip or "through the terminal only"), ""
 
+    declared_sources = {}
+    if settings is not None:
+        prev_declared, prev_policies = dict(sources.declared), dict(sources.policies)
+        try:
+            sources.declare(settings.tables["sources"])
+            declared_sources = dict(sources.declared)
+        except ValueError as error:
+            yield "fail", "sources", str(error), "correct [sources] in the settings file"
+        finally:
+            sources.declared.clear()
+            sources.declared.update(prev_declared)
+            sources.policies.clear()
+            sources.policies.update(prev_policies)
     try:
-        for name, command in sources.registered(directory).items():
+        all_sources = {**{name: [path] for name, path in sources.stored(directory).items()}, **declared_sources}
+        for name, command in all_sources.items():
             program = command[0]
             found = shutil.which(program) or (program if os.access(program, os.X_OK) else None)
             yield ("ok" if found else "fail"), f"source {name}", \
@@ -143,6 +157,13 @@ def checks(directory, explicit):
                 ("" if found else f"correct it or run `shelffind sources remove {name}`")
     except (OSError, ValueError) as error:
         yield "fail", "sources", str(error), "correct sources.json in the data folder"
+
+    for fmt, table in (settings.tables["convert"] if settings else {}).items():
+        program = table["command"][0]
+        found = shutil.which(program) or (program if os.access(program, os.X_OK) else None)
+        yield ("ok" if found else "warn"), f"convert {fmt}", \
+            (" ".join(table["command"]) if found else f"{program} cannot be run"), \
+            ("" if found else f"install {program} or update [convert.{fmt}] in the settings")
 
     # The folders whose storage is to tell checksums: without rclone, or without that remote in
     # its settings, the files are compared by reading instead.
@@ -166,16 +187,24 @@ def checks(directory, explicit):
             else:
                 yield "ok", f"storage of {name}", f"{remote}: tells checksums without reading", ""
 
-    try:
-        place = sharing.carrier(config.load(directory, explicit))
-    except ValueError:
-        place = None
+    place = None
+    if settings is not None:
+        try:
+            place = sharing.carrier(settings)
+        except ValueError:
+            place = None
     if place is not None:
         try:
             cards = place.names("machines")
             yield "ok", "shared place", f"reachable; {len(cards)} machine{'s' * (len(cards) != 1)} listed there", ""
         except (OSError, ValueError) as error:
             yield "warn", "shared place", str(error), "check share.folder or share.remote in the settings"
+
+    if settings is not None:
+        try:
+            style.theme(settings["panel.theme"], settings.tables["theme"], os.environ)
+        except ValueError as error:
+            yield "warn", "theme", str(error), "correct panel.theme or [theme] in the settings"
 
     colours = style.depth(os.environ, sys.stdout.isatty())
     words = {0: "no colour", 16: "16 colours", 256: "256 colours", 1 << 24: "full colour"}[colours]
@@ -191,19 +220,25 @@ def checks(directory, explicit):
         yield "note", "panel", "no terminal here: use `search --list` or `--json`", ""
 
 
-def run(directory, explicit, as_json=False):
+def run(directory, explicit, as_json=False, theme=None, unicode=True):
     rows = [dict(zip(("status", "label", "detail", "remedy"), row)) for row in checks(directory, explicit)]
     failures = sum(row["status"] == "fail" for row in rows)
     if as_json:
         from .text import json_text
         print(json_text(rows))
         return int(bool(failures))
+    if sys.stdout.isatty() and theme is not None:
+        cols = shutil.get_terminal_size().columns
+        for line in report.doctor(rows, failures, theme, __version__, unicode, cols, home=os.path.expanduser("~")):
+            print(line)
+        return int(bool(failures))
     from .text import safe
+    label_w = max(14, max((len(row["label"]) for row in rows), default=14))
     for row in rows:
         mark = {"ok": "[ ok ]", "note": "[note]", "warn": "[warn]", "fail": "[fail]"}[row["status"]]
-        print(f"{mark} {row['label']:<14} {safe(row['detail'])}")
+        print(f"{mark} {row['label']:<{label_w}} {safe(row['detail'])}")
         if row["remedy"]:
-            print(f"       {'':<14} -> {row['remedy']}")
+            print(f"       {'':<{label_w}} -> {row['remedy']}")
     if failures:
         print(f"{failures} problem(s) found. Correct the [fail] lines above, then run doctor again.")
     else:

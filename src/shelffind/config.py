@@ -43,7 +43,7 @@ SETTINGS = {
     "panel.prompt": (("bottom", "top"), "bottom", "Where the prompt sits; the best match is listed next to it."),
     "panel.preview": (int, 4, "Lines of preview under the prompt; 0 hides it."),
     "panel.help": (bool, True, "Show the line of key hints."),
-    "panel.theme": (str, "terminal", "A built-in theme (terminal, plain) or the name of a [theme.NAME] table."),
+    "panel.theme": (str, "terminal", "A built-in theme (terminal, tokyo-night-moon, tokyo-night-day, plain) or the name of a [theme.NAME] table."),
     "panel.glyphs": (("auto", "unicode", "ascii"), "auto", "Signs used to draw the panel."),
     "panel.after_open": (("close", "stay"), "close", "What the panel does once a document is opened."),
     "search.limit": (int, 50, "Results listed in the panel."),
@@ -286,8 +286,10 @@ def report(settings):
     for name in TABLES:
         for inner, content in settings.tables[name].items():
             rows.append((f"{name}.{inner}", toml_value(content), settings.table_origins[f"{name}.{inner}"]))
-    left = max(len(f"{key} = {value}") for key, value, _ in rows)
-    return [f"{f'{key} = {value}':<{left}}   {origin}" for key, value, origin in rows]
+    pairs = [(f"{key} = {value}", origin) for key, value, origin in rows]
+    short = [len(lhs) for lhs, _ in pairs if len(lhs) <= 56]
+    left = max(short) if short else 56
+    return [f"{lhs:<{left}}   {origin}" if len(lhs) <= left else f"{lhs}   {origin}" for lhs, origin in pairs]
 
 
 def toml_value(value):

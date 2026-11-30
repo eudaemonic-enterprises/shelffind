@@ -190,6 +190,19 @@ class Panel(Shelf):
         session.send("\r")
         self.assertEqual(session.finish()[0], 0)
 
+    def test_tokyo_night_moon_theme_renders_pills_and_truecolor_safely(self):
+        session = self.start("pick", "compass", stdout=str(self.out), cols=100, rows=20,
+                             env={"COLORTERM": "truecolor", "SHELFFIND_PANEL_THEME": "tokyo-night-moon"})
+        session.wait_for(" ALL ")
+        session.wait_for("▌ txt   OrchardCalendar")
+        self.assertIn(b"38;2;", session.raw)
+        self.assertIn(b"48;2;47;51;77", session.raw)          # #2f334d selected surface
+        self.assertIn(b"48;2;130;170;255", session.raw)       # #82aaff ALL pill
+        session.send("\r")
+        code, after = session.finish()
+        self.assertEqual((code, after), (0, session.before))
+        self.assertEqual(self.out.read_text(), str(self.doc) + "\n")
+
     def test_passages_a_page_read_the_actions_and_the_rank_keys(self):
         session = self.start("pick", "brass", stdout=str(self.out), cols=100, rows=24)
         session.wait_for("1 of 2")

@@ -1,60 +1,129 @@
 <!-- Copyright 2026 Eudaemonic Enterprises Inc. The search panel on a shelf of invented documents. -->
-<svg xmlns="http://www.w3.org/2000/svg" width="915" height="344" viewBox="0 0 915 344">
-<title>The ShelfFind search panel under the prompt</title>
-<rect width="100%" height="100%" rx="8" fill="#1a1b26"/>
-<g font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="15">
-<text x="12.0" y="27" fill="#c0caf5" xml:space="preserve" textLength="189.0" lengthAdjust="spacingAndGlyphs">Articles  Books	 Desk</text>
-<text x="12.0" y="47" fill="#c0caf5" xml:space="preserve" textLength="99.0" lengthAdjust="spacingAndGlyphs">$ shelffind</text>
-<text x="12.0" y="67" fill="#c0caf5" font-weight="bold" xml:space="preserve" textLength="81.0" lengthAdjust="spacingAndGlyphs">ShelfFind</text>
-<text x="93.0" y="67" fill="#414868" xml:space="preserve" textLength="90.0" lengthAdjust="spacingAndGlyphs">  17 files</text>
-<text x="462.0" y="67" fill="#414868" xml:space="preserve" textLength="441.0" lengthAdjust="spacingAndGlyphs">enter open · tab address · ctrl-r scope · f1 keys</text>
-<text x="30.0" y="87" fill="#f7768e" xml:space="preserve" textLength="54.0" lengthAdjust="spacingAndGlyphs">pdf   </text>
-<text x="84.0" y="87" fill="#c0caf5" xml:space="preserve" textLength="459.0" lengthAdjust="spacingAndGlyphs">Lamb-Hydrodynamics-CUP-1932                        </text>
-<text x="543.0" y="87" fill="#414868" xml:space="preserve" textLength="117.0" lengthAdjust="spacingAndGlyphs">Books › Waves</text>
-<text x="831.0" y="87" fill="#9ece6a" xml:space="preserve" textLength="72.0" lengthAdjust="spacingAndGlyphs">    p. 3</text>
-<text x="30.0" y="107" fill="#f7768e" xml:space="preserve" textLength="54.0" lengthAdjust="spacingAndGlyphs">pdf   </text>
-<text x="84.0" y="107" fill="#c0caf5" xml:space="preserve" textLength="459.0" lengthAdjust="spacingAndGlyphs">Stokes-OnTheTheoryOfOscillatoryWaves-CambPhilSoc…  </text>
-<text x="543.0" y="107" fill="#414868" xml:space="preserve" textLength="171.0" lengthAdjust="spacingAndGlyphs">Articles › Solitons</text>
-<text x="831.0" y="107" fill="#9ece6a" xml:space="preserve" textLength="72.0" lengthAdjust="spacingAndGlyphs">    p. 3</text>
-<text x="30.0" y="127" fill="#f7768e" xml:space="preserve" textLength="54.0" lengthAdjust="spacingAndGlyphs">pdf   </text>
-<text x="84.0" y="127" fill="#c0caf5" xml:space="preserve" textLength="459.0" lengthAdjust="spacingAndGlyphs">Rayleigh-TheTheoryOfSound-Macmillan-1877           </text>
-<text x="543.0" y="127" fill="#414868" xml:space="preserve" textLength="117.0" lengthAdjust="spacingAndGlyphs">Books › Waves</text>
-<text x="831.0" y="127" fill="#9ece6a" xml:space="preserve" textLength="72.0" lengthAdjust="spacingAndGlyphs">    p. 3</text>
-<text x="30.0" y="147" fill="#e0af68" xml:space="preserve" textLength="54.0" lengthAdjust="spacingAndGlyphs">txt   </text>
-<text x="84.0" y="147" fill="#c0caf5" xml:space="preserve" textLength="459.0" lengthAdjust="spacingAndGlyphs">Théorie des ondes - résumé                         </text>
-<text x="543.0" y="147" fill="#414868" xml:space="preserve" textLength="36.0" lengthAdjust="spacingAndGlyphs">Desk</text>
-<text x="30.0" y="167" fill="#e0af68" xml:space="preserve" textLength="54.0" lengthAdjust="spacingAndGlyphs">md    </text>
-<text x="84.0" y="167" fill="#c0caf5" xml:space="preserve" textLength="459.0" lengthAdjust="spacingAndGlyphs">reading-list                                       </text>
-<text x="543.0" y="167" fill="#414868" xml:space="preserve" textLength="36.0" lengthAdjust="spacingAndGlyphs">Desk</text>
-<rect x="12.0" y="172" width="18.0" height="20" fill="#414868"/>
-<text x="12.0" y="187" fill="#7dcfff" font-weight="bold" xml:space="preserve" textLength="18.0" lengthAdjust="spacingAndGlyphs">▌ </text>
-<rect x="30.0" y="172" width="54.0" height="20" fill="#414868"/>
-<text x="30.0" y="187" fill="#f7768e" xml:space="preserve" textLength="54.0" lengthAdjust="spacingAndGlyphs">pdf   </text>
-<rect x="84.0" y="172" width="441.0" height="20" fill="#414868"/>
-<text x="84.0" y="187" fill="#c0caf5" font-weight="bold" xml:space="preserve" textLength="441.0" lengthAdjust="spacingAndGlyphs">Korteweg_deVries-OnTheChangeOfFormOfLongWaves-Ph…</text>
-<rect x="525.0" y="172" width="306.0" height="20" fill="#414868"/>
-<text x="525.0" y="187" fill="#c0caf5" xml:space="preserve" textLength="306.0" lengthAdjust="spacingAndGlyphs">  Articles › Solitons             </text>
-<rect x="831.0" y="172" width="72.0" height="20" fill="#414868"/>
-<text x="831.0" y="187" fill="#9ece6a" xml:space="preserve" textLength="72.0" lengthAdjust="spacingAndGlyphs">    p. 3</text>
-<text x="30.0" y="207" fill="#f7768e" xml:space="preserve" textLength="54.0" lengthAdjust="spacingAndGlyphs">pdf   </text>
-<text x="84.0" y="207" fill="#c0caf5" xml:space="preserve" textLength="459.0" lengthAdjust="spacingAndGlyphs">Kelvin-OnTheWavesProducedByASinglePulse-RoySoc-1…  </text>
-<text x="543.0" y="207" fill="#414868" xml:space="preserve" textLength="99.0" lengthAdjust="spacingAndGlyphs">Articles › </text>
-<text x="642.0" y="207" fill="#e0af68" font-weight="bold" xml:space="preserve" textLength="90.0" lengthAdjust="spacingAndGlyphs">Dispersion</text>
-<text x="831.0" y="207" fill="#9ece6a" xml:space="preserve" textLength="72.0" lengthAdjust="spacingAndGlyphs">    p. 2</text>
-<text x="30.0" y="227" fill="#f7768e" xml:space="preserve" textLength="54.0" lengthAdjust="spacingAndGlyphs">pdf   </text>
-<text x="84.0" y="227" fill="#c0caf5" xml:space="preserve" textLength="459.0" lengthAdjust="spacingAndGlyphs">Rayleigh-OnProgressiveWaves-LondonMathSoc-1877     </text>
-<text x="543.0" y="227" fill="#414868" xml:space="preserve" textLength="99.0" lengthAdjust="spacingAndGlyphs">Articles › </text>
-<text x="642.0" y="227" fill="#e0af68" font-weight="bold" xml:space="preserve" textLength="90.0" lengthAdjust="spacingAndGlyphs">Dispersion</text>
-<text x="12.0" y="247" fill="#7dcfff" font-weight="bold" xml:space="preserve" textLength="72.0" lengthAdjust="spacingAndGlyphs">[ ALL ] </text>
-<text x="84.0" y="247" fill="#c0caf5" font-weight="bold" xml:space="preserve" textLength="90.0" lengthAdjust="spacingAndGlyphs">dispersion</text>
-<rect x="174.0" y="232" width="9.0" height="20" fill="#c0caf5"/>
-<text x="786.0" y="247" fill="#414868" xml:space="preserve" textLength="117.0" lengthAdjust="spacingAndGlyphs">3 of 8 · 2 ms</text>
-<text x="12.0" y="267" fill="#414868" xml:space="preserve" textLength="18.0" lengthAdjust="spacingAndGlyphs">│ </text>
-<text x="30.0" y="267" fill="#9ece6a" xml:space="preserve" textLength="54.0" lengthAdjust="spacingAndGlyphs">p. 3  </text>
-<text x="84.0" y="267" fill="#c0caf5" xml:space="preserve" textLength="36.0" lengthAdjust="spacingAndGlyphs">The </text>
-<text x="120.0" y="267" fill="#e0af68" font-weight="bold" xml:space="preserve" textLength="90.0" lengthAdjust="spacingAndGlyphs">dispersion</text>
-<text x="210.0" y="267" fill="#c0caf5" xml:space="preserve" textLength="333.0" lengthAdjust="spacingAndGlyphs"> balances the steepening of the wave.</text>
-<text x="12.0" y="287" fill="#414868" xml:space="preserve" textLength="810.0" lengthAdjust="spacingAndGlyphs">│ ~/shelf/Articles/Solitons/Korteweg_deVries-OnTheChangeOfFormOfLongWaves-PhilMag-1895.pdf</text>
-<text x="12.0" y="307" fill="#414868" xml:space="preserve" textLength="279.0" lengthAdjust="spacingAndGlyphs">│ 3.8 kB · 2026-11-23 · passage</text>
-<text x="12.0" y="327" fill="#414868" xml:space="preserve" textLength="18.0" lengthAdjust="spacingAndGlyphs">│ </text>
+<svg xmlns="http://www.w3.org/2000/svg" width="946" height="343" viewBox="0 0 946 343">
+<title>The ShelfFind search panel under Tokyo Night Moon</title>
+<rect width="100%" height="100%" rx="10" fill="#222436"/>
+<g font-family="JetBrainsMono Nerd Font, JetBrains Mono, DejaVu Sans Mono, monospace" font-size="14.5">
+<text x="14.0" y="29.5" fill="#828bb8" xml:space="preserve" textLength="261.0" lengthAdjust="spacingAndGlyphs">Articles  Books  Desk  Unsrtd</text>
+<text x="14.0" y="50.5" fill="#82aaff" font-weight="bold" xml:space="preserve" textLength="18.0" lengthAdjust="spacingAndGlyphs">❯ </text>
+<text x="32.0" y="50.5" fill="#c8d3f5" xml:space="preserve" textLength="81.0" lengthAdjust="spacingAndGlyphs">shelffind</text>
+<rect x="14.0" y="56.0" width="81.0" height="21.0" fill="#1b1d2b"/>
+<text x="14.0" y="71.5" fill="#c8d3f5" font-weight="bold" xml:space="preserve" textLength="81.0" lengthAdjust="spacingAndGlyphs">ShelfFind</text>
+<rect x="95.0" y="56.0" width="216.0" height="21.0" fill="#1b1d2b"/>
+<text x="95.0" y="71.5" fill="#828bb8" xml:space="preserve" textLength="216.0" lengthAdjust="spacingAndGlyphs">  39 033 files · library</text>
+<rect x="311.0" y="56.0" width="162.0" height="21.0" fill="#1b1d2b"/>
+<rect x="473.0" y="56.0" width="45.0" height="21.0" fill="#1b1d2b"/>
+<text x="473.0" y="71.5" fill="#86e1fc" xml:space="preserve" textLength="45.0" lengthAdjust="spacingAndGlyphs">enter</text>
+<rect x="518.0" y="56.0" width="45.0" height="21.0" fill="#1b1d2b"/>
+<text x="518.0" y="71.5" fill="#636da6" xml:space="preserve" textLength="45.0" lengthAdjust="spacingAndGlyphs"> open</text>
+<rect x="563.0" y="56.0" width="27.0" height="21.0" fill="#1b1d2b"/>
+<text x="563.0" y="71.5" fill="#3b4261" xml:space="preserve" textLength="27.0" lengthAdjust="spacingAndGlyphs"> · </text>
+<rect x="590.0" y="56.0" width="27.0" height="21.0" fill="#1b1d2b"/>
+<text x="590.0" y="71.5" fill="#86e1fc" xml:space="preserve" textLength="27.0" lengthAdjust="spacingAndGlyphs">tab</text>
+<rect x="617.0" y="56.0" width="72.0" height="21.0" fill="#1b1d2b"/>
+<text x="617.0" y="71.5" fill="#636da6" xml:space="preserve" textLength="72.0" lengthAdjust="spacingAndGlyphs"> address</text>
+<rect x="689.0" y="56.0" width="27.0" height="21.0" fill="#1b1d2b"/>
+<text x="689.0" y="71.5" fill="#3b4261" xml:space="preserve" textLength="27.0" lengthAdjust="spacingAndGlyphs"> · </text>
+<rect x="716.0" y="56.0" width="54.0" height="21.0" fill="#1b1d2b"/>
+<text x="716.0" y="71.5" fill="#86e1fc" xml:space="preserve" textLength="54.0" lengthAdjust="spacingAndGlyphs">ctrl-r</text>
+<rect x="770.0" y="56.0" width="54.0" height="21.0" fill="#1b1d2b"/>
+<text x="770.0" y="71.5" fill="#636da6" xml:space="preserve" textLength="54.0" lengthAdjust="spacingAndGlyphs"> scope</text>
+<rect x="824.0" y="56.0" width="27.0" height="21.0" fill="#1b1d2b"/>
+<text x="824.0" y="71.5" fill="#3b4261" xml:space="preserve" textLength="27.0" lengthAdjust="spacingAndGlyphs"> · </text>
+<rect x="851.0" y="56.0" width="18.0" height="21.0" fill="#1b1d2b"/>
+<text x="851.0" y="71.5" fill="#86e1fc" xml:space="preserve" textLength="18.0" lengthAdjust="spacingAndGlyphs">f1</text>
+<rect x="869.0" y="56.0" width="45.0" height="21.0" fill="#1b1d2b"/>
+<text x="869.0" y="71.5" fill="#636da6" xml:space="preserve" textLength="45.0" lengthAdjust="spacingAndGlyphs"> keys</text>
+<rect x="914.0" y="56.0" width="9.0" height="21.0" fill="#1b1d2b"/>
+<text x="14.0" y="92.5" fill="#636da6" xml:space="preserve" textLength="18.0" lengthAdjust="spacingAndGlyphs">8 </text>
+<text x="32.0" y="92.5" fill="#86e1fc" xml:space="preserve" textLength="81.0" lengthAdjust="spacingAndGlyphs">library  </text>
+<text x="113.0" y="92.5" fill="#c8d3f5" xml:space="preserve" textLength="450.0" lengthAdjust="spacingAndGlyphs">J. Lighthill (1978) Waves in Fluids               </text>
+<text x="563.0" y="92.5" fill="#828bb8" xml:space="preserve" textLength="270.0" lengthAdjust="spacingAndGlyphs">Cambridge University Press · …</text>
+<text x="914.0" y="92.5" fill="#3b4261" xml:space="preserve" textLength="9.0" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="14.0" y="113.5" fill="#636da6" xml:space="preserve" textLength="18.0" lengthAdjust="spacingAndGlyphs">7 </text>
+<text x="32.0" y="113.5" fill="#ffc777" xml:space="preserve" textLength="81.0" lengthAdjust="spacingAndGlyphs">typ      </text>
+<text x="113.0" y="113.5" fill="#c8d3f5" xml:space="preserve" textLength="450.0" lengthAdjust="spacingAndGlyphs">Théorie des ondes - résumé                        </text>
+<text x="563.0" y="113.5" fill="#828bb8" xml:space="preserve" textLength="36.0" lengthAdjust="spacingAndGlyphs">Desk</text>
+<text x="914.0" y="113.5" fill="#636da6" xml:space="preserve" textLength="9.0" lengthAdjust="spacingAndGlyphs">┃</text>
+<text x="14.0" y="134.5" fill="#636da6" xml:space="preserve" textLength="18.0" lengthAdjust="spacingAndGlyphs">6 </text>
+<text x="32.0" y="134.5" fill="#4fd6be" xml:space="preserve" textLength="81.0" lengthAdjust="spacingAndGlyphs">docx     </text>
+<text x="113.0" y="134.5" fill="#c8d3f5" xml:space="preserve" textLength="450.0" lengthAdjust="spacingAndGlyphs">wave-notes                                        </text>
+<text x="563.0" y="134.5" fill="#828bb8" xml:space="preserve" textLength="36.0" lengthAdjust="spacingAndGlyphs">Desk</text>
+<text x="833.0" y="134.5" fill="#4fd6be" xml:space="preserve" textLength="72.0" lengthAdjust="spacingAndGlyphs">   Ch. 2</text>
+<text x="914.0" y="134.5" fill="#636da6" xml:space="preserve" textLength="9.0" lengthAdjust="spacingAndGlyphs">┃</text>
+<text x="14.0" y="155.5" fill="#636da6" xml:space="preserve" textLength="18.0" lengthAdjust="spacingAndGlyphs">5 </text>
+<text x="32.0" y="155.5" fill="#ff757f" xml:space="preserve" textLength="81.0" lengthAdjust="spacingAndGlyphs">pdf      </text>
+<text x="113.0" y="155.5" fill="#c8d3f5" xml:space="preserve" textLength="450.0" lengthAdjust="spacingAndGlyphs">Stokes-OnTheTheoryOfOscillatoryWaves-CambPhilSo…  </text>
+<text x="563.0" y="155.5" fill="#828bb8" xml:space="preserve" textLength="171.0" lengthAdjust="spacingAndGlyphs">Articles › Solitons</text>
+<text x="833.0" y="155.5" fill="#4fd6be" xml:space="preserve" textLength="72.0" lengthAdjust="spacingAndGlyphs">   p. 12</text>
+<text x="914.0" y="155.5" fill="#636da6" xml:space="preserve" textLength="9.0" lengthAdjust="spacingAndGlyphs">┃</text>
+<text x="14.0" y="176.5" fill="#636da6" xml:space="preserve" textLength="18.0" lengthAdjust="spacingAndGlyphs">4 </text>
+<text x="32.0" y="176.5" fill="#ff757f" xml:space="preserve" textLength="81.0" lengthAdjust="spacingAndGlyphs">pdf      </text>
+<text x="113.0" y="176.5" fill="#c8d3f5" xml:space="preserve" textLength="450.0" lengthAdjust="spacingAndGlyphs">Lamb-Hydrodynamics-CUP-1932                       </text>
+<text x="563.0" y="176.5" fill="#828bb8" xml:space="preserve" textLength="117.0" lengthAdjust="spacingAndGlyphs">Books › Waves</text>
+<text x="833.0" y="176.5" fill="#4fd6be" xml:space="preserve" textLength="72.0" lengthAdjust="spacingAndGlyphs">  p. 384</text>
+<text x="914.0" y="176.5" fill="#636da6" xml:space="preserve" textLength="9.0" lengthAdjust="spacingAndGlyphs">┃</text>
+<text x="14.0" y="197.5" fill="#636da6" xml:space="preserve" textLength="18.0" lengthAdjust="spacingAndGlyphs">3 </text>
+<text x="32.0" y="197.5" fill="#82aaff" xml:space="preserve" textLength="81.0" lengthAdjust="spacingAndGlyphs">djvu     </text>
+<text x="113.0" y="197.5" fill="#c8d3f5" xml:space="preserve" textLength="450.0" lengthAdjust="spacingAndGlyphs">Whitham-LinearAndNonlinearWaves-Wiley-1974        </text>
+<text x="563.0" y="197.5" fill="#828bb8" xml:space="preserve" textLength="117.0" lengthAdjust="spacingAndGlyphs">Books › Waves</text>
+<text x="833.0" y="197.5" fill="#4fd6be" xml:space="preserve" textLength="72.0" lengthAdjust="spacingAndGlyphs">  p. 363</text>
+<text x="914.0" y="197.5" fill="#636da6" xml:space="preserve" textLength="9.0" lengthAdjust="spacingAndGlyphs">┃</text>
+<text x="14.0" y="218.5" fill="#636da6" xml:space="preserve" textLength="18.0" lengthAdjust="spacingAndGlyphs">2 </text>
+<text x="32.0" y="218.5" fill="#ff757f" xml:space="preserve" textLength="81.0" lengthAdjust="spacingAndGlyphs">pdf      </text>
+<text x="113.0" y="218.5" fill="#c8d3f5" xml:space="preserve" textLength="450.0" lengthAdjust="spacingAndGlyphs">Kelvin-OnTheWavesProducedByASinglePulse-RoySoc-…  </text>
+<text x="563.0" y="218.5" fill="#828bb8" xml:space="preserve" textLength="99.0" lengthAdjust="spacingAndGlyphs">Articles › </text>
+<text x="662.0" y="218.5" fill="#ffc777" font-weight="bold" xml:space="preserve" textLength="90.0" lengthAdjust="spacingAndGlyphs">Dispersion</text>
+<text x="833.0" y="218.5" fill="#4fd6be" xml:space="preserve" textLength="72.0" lengthAdjust="spacingAndGlyphs">    p. 2</text>
+<text x="914.0" y="218.5" fill="#636da6" xml:space="preserve" textLength="9.0" lengthAdjust="spacingAndGlyphs">┃</text>
+<rect x="14.0" y="224.0" width="18.0" height="21.0" fill="#2f334d"/>
+<text x="14.0" y="239.5" fill="#82aaff" font-weight="bold" xml:space="preserve" textLength="18.0" lengthAdjust="spacingAndGlyphs">▌ </text>
+<rect x="32.0" y="224.0" width="81.0" height="21.0" fill="#2f334d"/>
+<text x="32.0" y="239.5" fill="#ff757f" xml:space="preserve" textLength="81.0" lengthAdjust="spacingAndGlyphs">pdf      </text>
+<rect x="113.0" y="224.0" width="432.0" height="21.0" fill="#2f334d"/>
+<text x="113.0" y="239.5" fill="#c8d3f5" font-weight="bold" xml:space="preserve" textLength="432.0" lengthAdjust="spacingAndGlyphs">D. J. Korteweg &amp; G. de Vries (1895) On the Chan…</text>
+<rect x="545.0" y="224.0" width="18.0" height="21.0" fill="#2f334d"/>
+<rect x="563.0" y="224.0" width="171.0" height="21.0" fill="#2f334d"/>
+<text x="563.0" y="239.5" fill="#a9b8e8" xml:space="preserve" textLength="171.0" lengthAdjust="spacingAndGlyphs">Articles › Solitons</text>
+<rect x="734.0" y="224.0" width="99.0" height="21.0" fill="#2f334d"/>
+<rect x="833.0" y="224.0" width="72.0" height="21.0" fill="#2f334d"/>
+<text x="833.0" y="239.5" fill="#4fd6be" xml:space="preserve" textLength="72.0" lengthAdjust="spacingAndGlyphs">    p. 3</text>
+<rect x="905.0" y="224.0" width="9.0" height="21.0" fill="#2f334d"/>
+<rect x="914.0" y="224.0" width="9.0" height="21.0" fill="#2f334d"/>
+<text x="914.0" y="239.5" fill="#636da6" xml:space="preserve" textLength="9.0" lengthAdjust="spacingAndGlyphs">┃</text>
+<rect x="14.0" y="245.0" width="45.0" height="21.0" fill="#82aaff"/>
+<text x="14.0" y="260.5" fill="#1e2030" font-weight="bold" xml:space="preserve" textLength="45.0" lengthAdjust="spacingAndGlyphs"> ALL </text>
+<rect x="59.0" y="245.0" width="9.0" height="21.0" fill="#1b1d2b"/>
+<rect x="68.0" y="245.0" width="18.0" height="21.0" fill="#1b1d2b"/>
+<text x="68.0" y="260.5" fill="#82aaff" font-weight="bold" xml:space="preserve" textLength="18.0" lengthAdjust="spacingAndGlyphs">❯ </text>
+<rect x="86.0" y="245.0" width="99.0" height="21.0" fill="#1b1d2b"/>
+<text x="86.0" y="260.5" fill="#c8d3f5" font-weight="bold" xml:space="preserve" textLength="99.0" lengthAdjust="spacingAndGlyphs">dispersion </text>
+<rect x="185.0" y="245.0" width="63.0" height="21.0" fill="#1b1d2b"/>
+<text x="185.0" y="260.5" fill="#4fd6be" xml:space="preserve" textLength="63.0" lengthAdjust="spacingAndGlyphs">ext:pdf</text>
+<rect x="248.0" y="245.0" width="9.0" height="21.0" fill="#1b1d2b"/>
+<rect x="257.0" y="245.0" width="54.0" height="21.0" fill="#1b1d2b"/>
+<text x="257.0" y="260.5" fill="#ff757f" xml:space="preserve" textLength="54.0" lengthAdjust="spacingAndGlyphs">-draft</text>
+<rect x="311.0" y="245.0" width="9.0" height="21.0" fill="#c8d3f5"/>
+<rect x="320.0" y="245.0" width="468.0" height="21.0" fill="#1b1d2b"/>
+<rect x="788.0" y="245.0" width="126.0" height="21.0" fill="#1b1d2b"/>
+<text x="788.0" y="260.5" fill="#828bb8" xml:space="preserve" textLength="126.0" lengthAdjust="spacingAndGlyphs">1 of 9 · 14 ms</text>
+<rect x="914.0" y="245.0" width="9.0" height="21.0" fill="#1b1d2b"/>
+<text x="14.0" y="281.5" fill="#444a73" xml:space="preserve" textLength="18.0" lengthAdjust="spacingAndGlyphs">╭ </text>
+<text x="32.0" y="281.5" fill="#4fd6be" xml:space="preserve" textLength="54.0" lengthAdjust="spacingAndGlyphs">p. 3  </text>
+<text x="86.0" y="281.5" fill="#c8d3f5" xml:space="preserve" textLength="27.0" lengthAdjust="spacingAndGlyphs">The</text>
+<text x="122.0" y="281.5" fill="#ffc777" font-weight="bold" xml:space="preserve" textLength="90.0" lengthAdjust="spacingAndGlyphs">dispersion</text>
+<text x="221.0" y="281.5" fill="#c8d3f5" xml:space="preserve" textLength="72.0" lengthAdjust="spacingAndGlyphs">balances</text>
+<text x="302.0" y="281.5" fill="#c8d3f5" xml:space="preserve" textLength="27.0" lengthAdjust="spacingAndGlyphs">the</text>
+<text x="338.0" y="281.5" fill="#c8d3f5" xml:space="preserve" textLength="90.0" lengthAdjust="spacingAndGlyphs">steepening</text>
+<text x="437.0" y="281.5" fill="#c8d3f5" xml:space="preserve" textLength="18.0" lengthAdjust="spacingAndGlyphs">of</text>
+<text x="464.0" y="281.5" fill="#c8d3f5" xml:space="preserve" textLength="27.0" lengthAdjust="spacingAndGlyphs">the</text>
+<text x="500.0" y="281.5" fill="#c8d3f5" xml:space="preserve" textLength="36.0" lengthAdjust="spacingAndGlyphs">long</text>
+<text x="545.0" y="281.5" fill="#c8d3f5" xml:space="preserve" textLength="36.0" lengthAdjust="spacingAndGlyphs">wave</text>
+<text x="590.0" y="281.5" fill="#c8d3f5" xml:space="preserve" textLength="18.0" lengthAdjust="spacingAndGlyphs">in</text>
+<text x="617.0" y="281.5" fill="#c8d3f5" xml:space="preserve" textLength="63.0" lengthAdjust="spacingAndGlyphs">shallow</text>
+<text x="689.0" y="281.5" fill="#c8d3f5" xml:space="preserve" textLength="54.0" lengthAdjust="spacingAndGlyphs">water.</text>
+<text x="14.0" y="302.5" fill="#444a73" xml:space="preserve" textLength="18.0" lengthAdjust="spacingAndGlyphs">│ </text>
+<text x="32.0" y="302.5" fill="#828bb8" xml:space="preserve" textLength="738.0" lengthAdjust="spacingAndGlyphs">~/Articles/Solitons/Korteweg_deVries-OnTheChangeOfFormOfLongWaves-PhilMag-1895.pdf</text>
+<text x="14.0" y="323.5" fill="#444a73" xml:space="preserve" textLength="18.0" lengthAdjust="spacingAndGlyphs">╰ </text>
+<text x="32.0" y="323.5" fill="#828bb8" xml:space="preserve" textLength="387.0" lengthAdjust="spacingAndGlyphs">1.8 MB · 2025-11-23 · 2 copies · passage · </text>
+<text x="419.0" y="323.5" fill="#86e1fc" xml:space="preserve" textLength="63.0" lengthAdjust="spacingAndGlyphs">2 notes</text>
 </g></svg>

@@ -21,11 +21,13 @@ class Model:
     results: list = field(default_factory=list)
     selected: int = 0                    # 0 is the best match
     message: str = ""
+    message_role: str = "warning"        # warning, error, ok, or muted
     busy: bool = False
     seconds: float | None = None
     version: int = 0                     # number of the search whose answers are awaited
     fresh: bool = True                   # the selection has not been moved since the search began
     mode: str = "search"                 # search, apps, help, actions, passages or reading
+    help_scroll: int = 0                 # scroll offset for help on short terminals
     apps: list = field(default_factory=list)        # the applications offered for the result, as identifiers
     app_names: list = field(default_factory=list)   # the same, as the names people know them by
     app: int = 0
@@ -134,15 +136,15 @@ def update(model, event, keymap):
             current = None if model.fresh else model.hit()
             model.results, model.busy, model.seconds = event.rows, False, event.seconds
             if event.message:
-                model.message = event.message
+                model.message, model.message_role = event.message, "error"
             elif event.rows or not model.query.strip():
-                model.message = ""
+                model.message, model.message_role = "", "warning"
             elif model.options.get("where") != "name" and model.waiting:
                 noun = "document" if model.waiting == 1 else "documents"
                 verb = "has" if model.waiting == 1 else "have"
-                model.message = f"No matches. {model.waiting} {noun} still {verb} no text"
+                model.message, model.message_role = f"No matches. {model.waiting} {noun} still {verb} no text", "warning"
             else:
-                model.message = "No matches"
+                model.message, model.message_role = "No matches", "warning"
             model.selected = 0
             if current:
                 same = lambda hit: (hit["source"], hit.get("id"), hit["path"]) == \
@@ -153,10 +155,13 @@ def update(model, event, keymap):
         return []
     action = keymap.get(event.name) if isinstance(event, Key) else None
 
-    if model.mode == "help":
-        model.mode = "search"
-        return []
     step = {"up": -1, "down": 1, "page-up": -model.page, "page-down": model.page}.get(action, 0)
+    if model.mode == "help":
+        if step:
+            model.help_scroll = max(0, model.help_scroll + step)
+            return []
+        model.mode, model.help_scroll = "search", 0
+        return []
     if model.mode == "apps":
         if action == "quit":
             model.mode = "search"
@@ -229,7 +234,7 @@ def update(model, event, keymap):
     if action == "passages" and model.hit():
         return [("passages", model.hit())]
     if action == "help":
-        model.mode = "help"
+        model.mode, model.help_scroll = "help", 0
         return []
     if action in ("up", "down"):
         move(model, -1 if action == "up" else 1)

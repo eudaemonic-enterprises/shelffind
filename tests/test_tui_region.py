@@ -4,7 +4,7 @@ leaves nothing behind."""
 import unittest
 
 from shelffind.tui.region import Region
-from shelffind.tui.style import Theme, parse, theme
+from shelffind.tui.style import TOKYO_NIGHT_DAY, TOKYO_NIGHT_MOON, Theme, parse, theme
 from shelffind.tui.width import cells, clip, clip_start, pad, take, wrap
 
 from vt import Forbidden, Screen
@@ -151,6 +151,73 @@ class Colours(unittest.TestCase):
         shown = Theme().render([("folder", "folder")], base="selected")
         self.assertIn("\x1b[0;100m", shown)
         self.assertNotIn(";90", shown)
+
+    def test_tokyo_night_moon_and_day_built_in_themes_and_inheritance(self):
+        full = {"TERM": "xterm-256color", "COLORTERM": "truecolor"}
+        moon = theme("tokyo-night-moon", {}, full)
+        self.assertEqual(moon.style("selected").bg, (0x2f, 0x33, 0x4d))
+        self.assertEqual(moon.style("badge.all").bg, (0x82, 0xaa, 0xff))
+        self.assertEqual(moon.style("badge.all").fg, (0x1e, 0x20, 0x30))
+        day = theme("tokyo-night-day", {}, full)
+        self.assertEqual(day.style("selected").bg, (0xd0, 0xd5, 0xe3))
+
+        # Inheritance via `base = "tokyo-night-moon"`
+        custom = {"my-moon": {"base": "tokyo-night-moon", "match": "bold #ff966c"}}
+        derived = theme("my-moon", custom, full)
+        self.assertEqual(derived.style("match").fg, (0xff, 0x96, 0x6c))
+        self.assertEqual(derived.style("selected").bg, (0x2f, 0x33, 0x4d))
+        self.assertEqual(derived.style("format.pdf").fg, (0xff, 0x75, 0x7f))
+
+        # Cycle detection
+        with self.assertRaises(ValueError):
+            theme("a", {"a": {"base": "b"}, "b": {"base": "a"}}, full)
+
+        # Legacy custom theme without `base` derives new roles from its own core roles
+        legacy = theme("old", {"old": {"scope": "bold #7aa2f7", "folder": "#828bb8", "ok": "#9ece6a"}}, full)
+        self.assertEqual(legacy.style("badge.all").fg, (0x7a, 0xa2, 0xf7))
+        self.assertIsNone(legacy.style("badge.all").bg)
+        self.assertEqual(legacy.style("folder.selected").fg, (0x82, 0x8b, 0xb8))
+        self.assertEqual(legacy.style("bar.fill").fg, (0x9e, 0xce, 0x6a))
+
+        # NO_COLOR=1 with a custom truecolor theme falls back to plain (preserving reverse selection)
+        no_color = theme("my-moon", custom, {**full, "NO_COLOR": "1"})
+        self.assertIn("reverse", no_color.style("selected").attributes)
+        self.assertIn("reverse", no_color.style("cursor").attributes)
+
+        # Consecutive spans with identical resolved styles emit only one SGR sequence
+        rendered = moon.render([("ab", "title"), ("cd", "title")])
+        self.assertEqual(rendered.count("\x1b["), 2)
+
+    def test_tokyo_night_moon_contrast_meets_wcag_aa(self):
+        def luminance(rgb):
+            lin = [c / 255 / 12.92 if c / 255 <= 0.03928 else ((c / 255 + 0.055) / 1.055) ** 2.4 for c in rgb]
+            return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+        def contrast(fg, bg):
+            l1, l2 = sorted((luminance(fg), luminance(bg)), reverse=True)
+            return (l1 + 0.05) / (l2 + 0.05)
+
+        canvas = (0x22, 0x24, 0x36)
+        selected = parse(TOKYO_NIGHT_MOON["selected"]).bg
+        bar = parse(TOKYO_NIGHT_MOON["prompt.bar"]).bg
+        for role in ("text", "title", "muted", "folder", "match", "page", "ok", "warning", "error",
+                     "format.pdf", "format.djvu", "format.epub", "format.ps", "format.text",
+                     "format.doc", "format.web", "format.source"):
+            fg = parse(TOKYO_NIGHT_MOON[role]).fg
+            self.assertGreaterEqual(contrast(fg, canvas), 4.5, (role, "canvas"))
+        for role in ("text", "title", "folder.selected", "match", "marker", "page",
+                     "format.pdf", "format.djvu", "format.epub", "format.ps", "format.text",
+                     "format.doc", "format.web", "format.source"):
+            fg = parse(TOKYO_NIGHT_MOON[role]).fg
+            self.assertGreaterEqual(contrast(fg, selected), 4.5, (role, "selected"))
+        for role in ("prompt", "query.filter", "query.exclude", "query.phrase", "count"):
+            fg = parse(TOKYO_NIGHT_MOON[role]).fg
+            self.assertGreaterEqual(contrast(fg, bar), 4.5, (role, "bar"))
+        for role in ("badge.all", "badge.name", "badge.text", "badge.passages",
+                     "badge.actions", "badge.apps", "badge.reading", "badge.help", "chip", "chip.exact"):
+            parsed = parse(TOKYO_NIGHT_MOON[role])
+            self.assertGreaterEqual(contrast(parsed.fg, parsed.bg), 4.5, role)
+        self.assertGreaterEqual(contrast(parse(TOKYO_NIGHT_DAY["text"]).fg, (0xe1, 0xe2, 0xe7)), 7.0)
 
 
 if __name__ == "__main__":

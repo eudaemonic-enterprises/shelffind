@@ -170,13 +170,15 @@ def status(args, rows, directory, settings):
     elif sys.stdout.isatty():
         extra = [name for name in sources.registered(directory)]
         theme = look(settings, sys.stdout)
-        for line in report.status(rows, theme, __version__, extra,
-                                  unicode_signs(settings, sys.stdout), shutil.get_terminal_size().columns):
+        cols = shutil.get_terminal_size().columns
+        uni = unicode_signs(settings, sys.stdout)
+        for line in report.status(rows, theme, __version__, extra, uni, cols):
             print(line)
         if sharing.carrier(settings) is not None:
             for line in report.machines(machine.identity(directory), sharing.last(directory), theme,
-                                        unicode_signs(settings, sys.stdout), names=settings.tables["machines"],
-                                        texts=sharing.texts_last(directory)):
+                                        uni, names=settings.tables["machines"],
+                                        texts=sharing.texts_last(directory),
+                                        label_width=report.status_label_width(rows, cols)):
                 print(line)
     else:
         for row in rows:
@@ -221,7 +223,7 @@ def find(args, db, directory, settings):
         # The number of a document inside the index means nothing outside it.
         print(json_text([{key: value for key, value in hit.items() if key != "doc"} for hit in hits]))
     elif sys.stdout.isatty():
-        for line in report.results(hits, look(settings, sys.stdout), home=os.path.expanduser("~")):
+        for line in report.results(hits, look(settings, sys.stdout), home=os.path.expanduser("~"), query=query):
             print(line)
     else:
         for line in listing(hits, False):
@@ -308,6 +310,21 @@ def look(settings, stream):
     return style.theme(settings["panel.theme"], settings.tables["theme"], os.environ, stream.isatty())
 
 
+def soft_look(settings, stream):
+    """Like `look`, falling back to the terminal theme if `panel.theme` is invalid."""
+    try:
+        return look(settings, stream)
+    except ValueError:
+        return style.theme("terminal", {}, os.environ, stream.isatty())
+
+
+def soft_settings(directory, explicit):
+    try:
+        return config.load(directory, explicit)
+    except ValueError:
+        return config.defaults()
+
+
 def unicode_signs(settings, stream):
     choice = settings["panel.glyphs"]
     return choice == "unicode" if choice != "auto" else "utf" in (stream.encoding or "").lower()
@@ -331,10 +348,14 @@ def execute(args, db, directory, settings):
             for name, command in sources.registered(directory).items():
                 print(f"{name}  {' '.join(command)}")
         elif args.action == "check":
-            faults = 0
-            for verdict, what, detail in sources.check(directory, args.name, " ".join(args.query) or "the"):
-                print(safe(f"[{verdict:^4}] {what:<9} {detail}"))
-                faults += verdict == "fail"
+            rows = list(sources.check(directory, args.name, " ".join(args.query) or "the"))
+            faults = sum(verdict == "fail" for verdict, _, _ in rows)
+            if sys.stdout.isatty():
+                for line in report.source_check(rows, look(settings, sys.stdout)):
+                    print(line)
+            else:
+                for verdict, what, detail in rows:
+                    print(safe(f"[{verdict:^4}] {what:<9} {detail}"))
             return int(bool(faults))
         else:
             sources.configure(directory, args.name, args.program if args.action == "add" else None)
@@ -359,7 +380,8 @@ def execute(args, db, directory, settings):
             def write(text):
                 sys.stderr.write(text)
                 sys.stderr.flush()
-            live = report.Progress(write, lambda: shutil.get_terminal_size(), look(settings, sys.stderr))
+            live = report.Progress(write, lambda: shutil.get_terminal_size(), look(settings, sys.stderr),
+                                   unicode=unicode_signs(settings, sys.stderr))
         said = live.message if live else lambda s: print(safe(s), file=sys.stderr, flush=True)
         step = live.document if live else report.Pace(said, PACE).document     # a log gets one line a minute
         place = sharing.carrier(settings) if settings["share.texts"] else None
@@ -383,6 +405,19 @@ def execute(args, db, directory, settings):
                 "names": lambda: curate.names(db, args.root)}[args.what]()
         if args.json:
             print(json_text(rows))
+        elif sys.stdout.isatty():
+            theme = look(settings, sys.stdout)
+            uni = unicode_signs(settings, sys.stdout)
+            cols = shutil.get_terminal_size().columns
+            for line in report.curate(args.what, rows, theme, uni, cols, home=os.path.expanduser("~")):
+                print(line)
+            summary = f"{len(rows):,} " + {"copies": "documents kept in several places",
+                                           "unlinked": "files no source knows",
+                                           "names": "names that do not show their work"}[args.what]
+            if sys.stderr.isatty():
+                print(soft_look(settings, sys.stderr).render([(summary, "muted")]), file=sys.stderr)
+            else:
+                print(summary, file=sys.stderr)
         else:
             for row in rows:
                 if args.what == "copies":
@@ -441,16 +476,40 @@ def configuration(args, directory, explicit):
     extract.declare(settings.tables["convert"])
     settings.keymap()
     for name, roles in settings.tables["theme"].items():
+        if "base" in roles:
+            try:
+                style.resolve_roles({"base": roles["base"]}, settings.tables["theme"], frozenset({name}))
+            except ValueError as fault:
+                settings.warnings.append(f"[theme.{name}] base: {fault}")
         for role, spec in roles.items():
+            if role == "base":
+                continue
+            if role not in style.KNOWN_ROLES:
+                settings.warnings.append(f"[theme.{name}] unknown role {role}")
             try:
                 style.parse(spec)
             except ValueError as fault:
                 settings.warnings.append(f"[theme.{name}] {role}: {fault}")
-    style.theme(settings["panel.theme"], settings.tables["theme"], {})
+    try:
+        style.theme(settings["panel.theme"], settings.tables["theme"], {})
+    except ValueError as fault:
+        if args.action == "check":
+            settings.warnings.append(f"panel.theme: {fault}")
+        else:
+            raise
     if args.action == "check":
+        err_theme = soft_look(settings, sys.stderr) if sys.stderr.isatty() else None
+        out_theme = soft_look(settings, sys.stdout) if sys.stdout.isatty() else None
         for warning in settings.warnings:
-            print(safe(warning), file=sys.stderr)
-        print("The settings have faults." if settings.warnings else "The settings are sound.")
+            if err_theme is not None:
+                print(err_theme.render([("[warn] ", "warning"), (safe(warning), "text")]), file=sys.stderr)
+            else:
+                print(safe(warning), file=sys.stderr)
+        summary = "The settings have faults." if settings.warnings else "The settings are sound."
+        if out_theme is not None:
+            print(out_theme.render([(summary, "error" if settings.warnings else "ok")]))
+        else:
+            print(summary)
         return int(bool(settings.warnings))
     if args.json:
         rows = {key: {"value": settings.values[key], "origin": settings.origins[key]}
@@ -460,6 +519,18 @@ def configuration(args, directory, explicit):
                 rows[f"{name}.{inner}"] = {"value": content,
                                            "origin": settings.table_origins[f"{name}.{inner}"]}
         print(json_text(rows))
+    elif sys.stdout.isatty():
+        theme = soft_look(settings, sys.stdout)
+        uni = unicode_signs(settings, sys.stdout)
+        cols = shutil.get_terminal_size().columns
+        for line in report.config_show(settings, theme, uni, cols, home=os.path.expanduser("~")):
+            print(line)
+        err_theme = soft_look(settings, sys.stderr) if sys.stderr.isatty() else None
+        for warning in settings.warnings:
+            if err_theme is not None:
+                print(err_theme.render([("[warn] ", "warning"), (safe(warning), "text")]), file=sys.stderr)
+            else:
+                print(safe(warning), file=sys.stderr)
     else:
         for line in config.report(settings):
             print(safe(line))
@@ -473,11 +544,18 @@ def main(argv=None):
     args = p.parse_args(argv)
     if args.command is None:
         args = p.parse_args([*(["--data-dir", str(args.data_dir)] if args.data_dir else []), "search"])
+    active_settings = None
     try:
         explicit = args.data_dir is not None
         directory = (args.data_dir or store.state_directory()).expanduser().resolve()
         if args.command == "cheatsheet":
-            print(helptext.CHEATSHEET, end="")
+            if sys.stdout.isatty():
+                active_settings = soft_settings(directory, explicit)
+                for line in report.cheatsheet(helptext.CHEATSHEET, soft_look(active_settings, sys.stdout),
+                                              unicode_signs(active_settings, sys.stdout)):
+                    print(line)
+            else:
+                print(helptext.CHEATSHEET, end="")
         elif args.command == "init":
             print(shell.init(args.shell, args.key), end="")
         elif args.command == "completion":
@@ -485,7 +563,9 @@ def main(argv=None):
         elif args.command == "config":
             return configuration(args, directory, explicit)
         elif args.command == "doctor":
-            return doctor.run(directory, explicit, args.json)
+            active_settings = soft_settings(directory, explicit)
+            return doctor.run(directory, explicit, args.json, theme=soft_look(active_settings, sys.stdout),
+                              unicode=unicode_signs(active_settings, sys.stdout))
         else:
             try:
                 settings = config.load(directory, explicit)
@@ -497,6 +577,7 @@ def main(argv=None):
                     raise
                 print(f"shelffind: {safe(fault)}; the defaults are used", file=sys.stderr)
                 settings = config.defaults()
+            active_settings = settings
             if args.command in {"open", "apps", "reveal"}:
                 target = sources.resolve(directory, args.source, args.path)
                 if "uri" in target:
@@ -509,13 +590,23 @@ def main(argv=None):
                                    custom=custom if isinstance(custom, list) else None)
                 elif args.command == "apps":
                     # The identifier, which `open --with` takes, then the name people know.
-                    for name, shown in desktop.choices(target["path"]):
-                        print(safe(f"{name}  {shown}"))
+                    found = desktop.choices(target["path"])
+                    if sys.stdout.isatty():
+                        for line in report.apps_list(found, soft_look(settings, sys.stdout)):
+                            print(line)
+                    else:
+                        for name, shown in found:
+                            print(safe(f"{name}  {shown}"))
                 else:
                     desktop.reveal(target["path"])
             elif args.command == "machine":
                 told = machine.identity(directory, args.name)
-                print(f"{settings.tables['machines'].get(told['id']) or told['name']}  ({told['id']})")
+                shown_name = settings.tables["machines"].get(told["id"]) or told["name"]
+                if sys.stdout.isatty():
+                    print(soft_look(settings, sys.stdout).render([(safe(shown_name), "title"),
+                                                                  (f"  ({told['id']})", "muted")]))
+                else:
+                    print(f"{shown_name}  ({told['id']})")
             elif args.command == "sync":
                 return exchange(args, directory, settings)
             elif args.command == "upgrade":
@@ -549,7 +640,11 @@ def main(argv=None):
         return 130
     except (OSError, ValueError, sqlite3.Error, subprocess.SubprocessError,
             termios.error) as exc:
-        print(f"shelffind: {safe(exc)}", file=sys.stderr)
+        if sys.stderr.isatty():
+            err_settings = active_settings or config.defaults()
+            print(report.error_line(exc, soft_look(err_settings, sys.stderr)), file=sys.stderr)
+        else:
+            print(f"shelffind: {safe(exc)}", file=sys.stderr)
         return 1
 
 

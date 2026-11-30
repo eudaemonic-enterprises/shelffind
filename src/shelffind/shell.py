@@ -26,18 +26,26 @@ _shelffind() {
   case "$previous" in
     --where) COMPREPLY=( $(compgen -W "all name text" -- "$current") ); return ;;
     --enter) COMPREPLY=( $(compgen -W "open print" -- "$current") ); return ;;
+    --order) COMPREPLY=( $(compgen -W "random smallest largest" -- "$current") ); return ;;
     --data-dir) COMPREPLY=( $(compgen -d -- "$current") ); return ;;
   esac
   case "$command" in
     "") COMPREPLY=( $(compgen -W "@COMMANDS@ --version --data-dir --help" -- "$current") ) ;;
     roots) COMPREPLY=( $(compgen -W "add remove list" -- "$current") $(compgen -d -- "$current") ) ;;
-    sources) COMPREPLY=( $(compgen -W "add remove list" -- "$current") ) ;;
-    config) COMPREPLY=( $(compgen -W "show path check" -- "$current") ) ;;
+    sources) COMPREPLY=( $(compgen -W "add remove list check" -- "$current") ) ;;
+    config) COMPREPLY=( $(compgen -W "show path check --json" -- "$current") ) ;;
+    doctor) COMPREPLY=( $(compgen -W "--json" -- "$current") ) ;;
+    upgrade) COMPREPLY=( $(compgen -W "--discard-old" -- "$current") ) ;;
+    report) COMPREPLY=( $(compgen -W "copies unlinked names --root --source --json" -- "$current") ) ;;
+    sync) COMPREPLY=( $(compgen -W "--quiet" -- "$current") ) ;;
+    machine) COMPREPLY=( $(compgen -W "--name" -- "$current") ) ;;
     init|completion) COMPREPLY=( $(compgen -W "bash" -- "$current") ) ;;
-    search|pick) COMPREPLY=( $(compgen -W "--json --list --exact --where --source --root --format --limit" -- "$current") ) ;;
-    index) COMPREPLY=( $(compgen -W "--names-only --ocr --lang --retry --limit --root --file" -- "$current") ) ;;
+    search) COMPREPLY=( $(compgen -W "--json --list --exact --where --source --root --format --limit" -- "$current") ) ;;
+    pick) COMPREPLY=( $(compgen -W "--exact --where --source --root --format --limit --enter --quote --widget" -- "$current") ) ;;
+    index) COMPREPLY=( $(compgen -W "--names-only --ocr --lang --retry --order --limit --root --file --relink" -- "$current") ) ;;
     status) COMPREPLY=( $(compgen -W "--json --errors" -- "$current") ) ;;
-    open|apps|reveal) COMPREPLY=( $(compgen -f -- "$current") ) ;;
+    open) COMPREPLY=( $(compgen -W "--with --page --source" -- "$current") $(compgen -f -- "$current") ) ;;
+    apps|reveal) COMPREPLY=( $(compgen -W "--source" -- "$current") $(compgen -f -- "$current") ) ;;
   esac
 }
 complete -o filenames -F _shelffind shelffind

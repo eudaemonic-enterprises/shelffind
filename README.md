@@ -83,7 +83,7 @@ include = ["~/dotfiles/shelffind.toml"]     # optional: a file kept elsewhere, r
 height  = 40            # lines at most, or a share of the window such as "50%"
 prompt  = "bottom"      # or "top"
 preview = 4             # lines under the prompt; 0 hides them
-theme   = "terminal"    # the colours of your terminal; "plain"; or the name of a table below
+theme   = "terminal"    # "terminal", "tokyo-night-moon", "tokyo-night-day", "plain", or a table below
 
 [keys]
 scope = "ctrl-r"        # one or several keys for each action; F1 in the panel lists them
@@ -106,11 +106,12 @@ command = ["antiword", "{path}"]                # a format read by a program tha
 0123456789abcdef = "home"                       # a name for a machine by its label, which `shelffind machine` prints
 
 [theme.dusk]
-match    = "bold #e0af68"
+base     = "tokyo-night-moon"
+match    = "bold #ffc777"
 selected = "on #2f334d"
 ```
 
-By default the panel uses the sixteen colours of the terminal, so it agrees with the scheme chosen there; `NO_COLOR` is honoured. `shelffind doctor` checks the installation line by line (the readers of each format, the viewers, the folders, the sources, the terminal) and says how to repair what is missing. It changes nothing.
+By default the panel uses the sixteen colours of the terminal, so it agrees with the scheme chosen there; built-in themes `tokyo-night-moon` and `tokyo-night-day` provide full-colour palettes with verified contrast, custom `[theme.NAME]` tables may inherit from any built-in theme with `base`, and `NO_COLOR` is honoured. `shelffind doctor` checks the installation line by line (the readers of each format, the viewers, the folders, the sources, the terminal) and says how to repair what is missing. It changes nothing.
 
 ## Reading and opening files
 

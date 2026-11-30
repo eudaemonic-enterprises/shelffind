@@ -224,9 +224,9 @@ class Frames(unittest.TestCase):
     def test_a_record_of_a_source_and_a_narrow_window(self):
         self.assertEqual(plain(frame(self.model(selected=3, query="disp", caret=4), 50, 7, self.look)), [
             "ShelfFind  39 033 files · library      enter open",
-            "▌ library  On the dispersion of waves",
-            "3 djvu     Stokes-OnTheTheoryOfOscillato…   p. 12",
-            "2 pdf      Rayleigh-OnProgressiveWaves-L…",
+            "▌ library  On the dispersion of waves           ┃",
+            "3 djvu     Stokes-OnTheTheoryOfOscilla…   p. 12 ┃",
+            "2 pdf      Rayleigh-OnProgressiveWaves…         │",
             "[ ALL ] disp                       4 of 4 · 18 ms",
             "│ library · Kelvin (1887). · published full text",
             "│ bibliography",
@@ -294,7 +294,7 @@ class Frames(unittest.TestCase):
         press(model, "ctrl-x")
         shown = plain(frame(model, 80, 14, self.look))
         self.assertEqual(model.mode, "actions")
-        self.assertIn("▌ Open", shown)
+        self.assertTrue(any(line.startswith("▌ Open") and line.endswith("enter") for line in shown), shown)
         self.assertTrue(any(line.startswith("[ ACTIONS ] Lamb-Hydrodynamics-CUP-1932") for line in shown))
         self.assertEqual(press(model, "down", "down", "enter"), [("reveal", model.results[0])])
         self.assertEqual(model.mode, "search")
@@ -316,7 +316,7 @@ class Frames(unittest.TestCase):
             "[ PASSAGES ] dispersion                                                  2 of 3",
             "│ p. 7  anomalous dispersion of waves",
             "│ ~/Books/Waves/Lamb-Hydrodynamics-CUP-1932.pdf",
-            "│",
+            "",
         ])
         self.assertEqual(press(model, "x", "backspace"), [])            # the query rests in this screen
         self.assertEqual(press(model, "enter"),
@@ -405,6 +405,67 @@ class Frames(unittest.TestCase):
         shown = plain(frame(many, 80, 24, self.look))
         self.assertTrue(any(line.startswith("9 ") for line in shown))
         self.assertFalse(any(line.startswith("10") for line in shown))
+
+    def test_pills_mode_query_highlighting_and_rounded_preview(self):
+        look = Look(preview=3, keys=tuple(KEYS.items()), home="/lib", pills=True)
+        model = self.model(query='ext:pdf "deep water" -draft', caret=27)
+        model.options["exact"] = True
+        lines = frame(model, 100, 10, look)
+        self.assertEqual(lines[1][1], "bar")
+        prompt_pieces, prompt_base = lines[6]
+        self.assertEqual(prompt_base, "prompt.bar")
+        self.assertIn((" ALL ", "badge.all"), prompt_pieces)
+        self.assertIn((" exact ", "chip.exact"), prompt_pieces)
+        self.assertIn(("❯ ", "chevron"), prompt_pieces)
+        self.assertIn(("ext:pdf", "query.filter"), prompt_pieces)
+        self.assertIn(('"deep water"', "query.phrase"), prompt_pieces)
+        self.assertIn(("-draft", "query.exclude"), prompt_pieces)
+        self.assertEqual(lines[7][0][0], ("╭ ", "gutter"))
+        self.assertEqual(lines[8][0][0], ("│ ", "gutter"))
+        self.assertEqual(lines[9][0][0], ("╰ ", "gutter"))
+        # Empty query shows a subtle placeholder in pills mode
+        empty_prompt = frame(self.model(query="", caret=0), 100, 10, look)[6][0]
+        self.assertTrue(any(role == "placeholder" for _, role in empty_prompt))
+
+    def test_actions_scroll_help_two_column_warnings_preserved_and_sections(self):
+        # Actions scroll on short terminals
+        model = self.model()
+        press(model, "ctrl-x")
+        for _ in range(5):
+            press(model, "down")
+        shown = plain(frame(model, 80, 7, self.look))
+        self.assertTrue(any(line.startswith("▌ List its passages") for line in shown), shown)
+
+        # Help uses 2 columns on wide terminals and scrolls on short narrow terminals
+        help_model = self.model(mode="help")
+        wide = plain(frame(help_model, 100, 12, self.look))
+        self.assertTrue(any("│" in line for line in wide), wide)
+        self.assertTrue(any("[ KEYS ]" in line for line in wide), wide)
+        narrow_top = plain(frame(help_model, 60, 8, self.look))
+        press(help_model, "down", "down", "down")
+        narrow_scrolled = plain(frame(help_model, 60, 8, self.look))
+        self.assertNotEqual(narrow_top, narrow_scrolled)
+        press(help_model, "esc")
+        self.assertEqual(help_model.mode, "search")
+
+        # Warnings (retracted/unverified) are preserved even on narrow previews
+        flagged = {**hit("a.pdf", "Waves", page=1, match="fuzzy name and passage",
+                         snippet="short"), "copies": ["/x", "/y"], "notes": 3, "flags": ["retracted"]}
+        narrow_preview = frame(self.model(results=[flagged]), 38, 9, self.look)
+        self.assertTrue(any(("retracted", "error") in pieces for pieces, _ in narrow_preview), narrow_preview)
+
+        # Pageless formats show their section in the row and preview
+        pageless = {**hit("book.epub", "Books", fmt="epub", page=None, match="passage",
+                          snippet="dispersive wave", marks=[(0, 10)]), "section": "Chapter 4"}
+        shown_epub = plain(frame(self.model(results=[pageless]), 90, 9, self.look))
+        self.assertTrue(any("Chapte…" in line or "Chapter" in line for line in shown_epub), shown_epub)
+        self.assertTrue(any("│ Chapter 4  dispersive wave" in line for line in shown_epub), shown_epub)
+
+        # Wide terminal lets titles beyond 72 columns breathe instead of hard-truncating
+        long_name = "A_Very_Long_Academic_Monograph_Title_That_Exceeds_Seventy_Two_Characters_Easily_1999.pdf"
+        wide_hit = hit(long_name, "Waves")
+        wide_shown = plain(frame(self.model(results=[wide_hit]), 160, 8, self.look))
+        self.assertTrue(any("Easily_1999" in line for line in wide_shown), wide_shown)
 
 
 if __name__ == "__main__":

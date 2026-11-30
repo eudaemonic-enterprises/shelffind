@@ -42,10 +42,10 @@ Open
 
 Folders and index
   shelffind roots add FOLDER...   |  roots remove FOLDER  |  roots list
-  shelffind index                             refresh names, then read the text of new documents
-  shelffind index --names-only  |  --limit N  |  --retry  |  --ocr --lang eng+fra
-  shelffind sync                              bring the journal and the pages read elsewhere into this search
+  shelffind index [--names-only] [--order smallest|largest] [--limit N] [--retry] [--ocr]
+  shelffind sync [--quiet]  |  machine [--name NAME]        share journals and texts across machines
   shelffind status [--json] [--errors]        what is read, what waits, what failed
+  shelffind report copies | unlinked | names  duplicates, unlinked files, mismatched names
   shelffind upgrade [--discard-old]           convert an index of the earlier format
   shelffind sources add NAME PROGRAM | remove NAME | list | check NAME [WORDS]
 
