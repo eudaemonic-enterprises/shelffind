@@ -26,7 +26,7 @@ CHEATSHEET = """\
 shelffind cheat sheet
 
 Find
-  shelffind                                   the search panel, under the prompt
+  shelffind, or sf                            the search panel, under the prompt
   shelffind search --list WORDS               matches as plain text, with page and passage
   shelffind search --json WORDS               the same as JSON, for a program
   shelffind search --where name WORDS         names and folders only (--where text: passages only)

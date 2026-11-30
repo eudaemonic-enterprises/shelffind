@@ -8,7 +8,7 @@ Find a document by its name, a few remembered letters, its folder, or a passage,
 
 ## Install and search
 
-On Linux, use Python 3.11 or newer with SQLite FTS5 support. From the repository run `uv tool install .` or `pipx install .`. ShelfFind has no Python package dependencies. Register the folders you want on this computer.
+On Linux, use Python 3.11 or newer with SQLite FTS5 support. From the repository run `uv tool install .` or `pipx install .`. ShelfFind has no Python package dependencies. The command is `shelffind`, and `sf` is the same command. Register the folders you want on this computer.
 
 ```sh
 shelffind roots add ~/Documents ~/Downloads

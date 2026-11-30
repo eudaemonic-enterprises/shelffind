@@ -6,6 +6,10 @@ ShelfFind follows semantic versioning. Before version 1.0 a minor version may ch
 JSON keys and the exit codes that other programs rely on are kept from one version to the next and
 are covered by tests.
 
+## 0.6.1
+
+The command `sf` is the same program as `shelffind`. Completion of the commands covers both names.
+
 ## 0.6.0
 
 An exchange places the pages it has just taken into the search on this disk, so a page read on one

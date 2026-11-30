@@ -232,7 +232,7 @@ class Commands(Shelf):
         self.assertIn(r'"\ef"', self.run_cli("init", "bash", "--key", "alt-f")[1])
         self.assertEqual(self.run_cli("init", "bash", "--key", "ctrl-q")[0], 1)
         code, out, _ = self.run_cli("completion", "bash")
-        self.assertIn("complete -o filenames -F _shelffind shelffind", out)
+        self.assertIn("complete -o filenames -F _shelffind shelffind sf", out)
         for command in ("search", "pick", "doctor", "config", "report", "sync", "machine", "upgrade"):
             self.assertIn(command, out)
         self.assertIn("--order", out)

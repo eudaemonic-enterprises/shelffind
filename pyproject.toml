@@ -15,6 +15,7 @@ dependencies = []
 
 [project.scripts]
 shelffind = "shelffind.cli:main"
+sf = "shelffind.cli:main"
 
 [project.urls]
 Source = "https://github.com/eudaemonic-enterprises/shelffind"

@@ -48,7 +48,7 @@ _shelffind() {
     apps|reveal) COMPREPLY=( $(compgen -W "--source" -- "$current") $(compgen -f -- "$current") ) ;;
   esac
 }
-complete -o filenames -F _shelffind shelffind
+complete -o filenames -F _shelffind shelffind sf
 """
 
 
